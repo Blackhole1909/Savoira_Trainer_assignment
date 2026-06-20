@@ -1,0 +1,65 @@
+/* ============================================================
+   src/components/StatCard/StatCard.css
+   ============================================================ */
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+
+.stat-card__header {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.stat-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r10);
+  flex-shrink: 0;
+}
+
+.stat-card__icon--purple {
+  background: var(--p100);
+  color: var(--p);
+}
+
+.stat-card__icon--amber {
+  background: var(--cal-tentative-bg);
+  color: var(--amber);
+}
+
+.stat-card__icon--green {
+  background: var(--cal-open-bg);
+  color: var(--green);
+}
+
+.stat-card__icon--red {
+  background: var(--cal-booked-bg);
+  color: var(--red);
+}
+
+.stat-card__title {
+  color: var(--g700);
+  font-weight: var(--fw-semibold);
+}
+
+.stat-card__value {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: var(--fw-extrabold);
+  color: var(--g900);
+  line-height: 1.2;
+}
+
+.stat-card__sub {
+  font-family: var(--font-body);
+  font-size: var(--fs-card-body);
+  color: var(--g500);
+  margin-top: var(--sp-1);
+}

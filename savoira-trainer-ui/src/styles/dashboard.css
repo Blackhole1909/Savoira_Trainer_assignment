@@ -1,0 +1,271 @@
+/* ==========================================================================
+   Savoira DS v1.0 — Dashboard
+   ========================================================================== */
+
+/* ==========================================================
+   DUPLICATE SELECTOR NOTICE — read before editing
+   ==========================================================
+   The source global.css defined the following selectors TWICE, in two
+   separate locations in the file:
+     .dashboard-stats-grid
+     .dashboard-columns-grid
+     .dashboard-glance-grid
+     .dashboard-glance-item (declaration block differs: first version is
+       a layout helper with color-modifier children selectors; second
+       version is a flex-centering layout for icon/number content)
+     .page-header__title
+     .page-header__subtitle
+
+   Because the SECOND definition of each appeared later in the cascade
+   (in the explicit "DASHBOARD" section near the end of the file), it WON
+   in the browser for any selector of equal specificity — this means the
+   *currently shipping* visual behavior is the second block's values, not
+   the first.
+
+   I have NOT auto-merged these. Below, I am keeping BOTH the first
+   (general-grid) and second (dashboard-specific, with min-height/gap
+   differences and a 1.7fr/1.75fr column-ratio discrepancy) versions,
+   clearly labeled, so nothing is silently dropped. You should decide
+   which one is correct and delete the other — I'd flag the LIVE
+   (second/later) version as very likely the intended one, since it's the
+   one that was actually rendering, but the 1.7fr vs 1.75fr difference in
+   dashboard-columns-grid looks like an unintentional drift between the
+   two and is worth a deliberate decision either way.
+   ========================================================== */
+
+/* ---- First definition (appeared earlier in source; was being overridden) ---- */
+.dashboard-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-5);
+}
+
+.dashboard-columns-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  gap: var(--sp-5);
+}
+
+.dashboard-glance-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-4);
+}
+
+.dashboard-glance-item span {
+  color: var(--g900);
+}
+
+.dashboard-glance-item--success span {
+  color: var(--green);
+}
+
+.dashboard-glance-item--warning span {
+  color: var(--amber);
+}
+
+.dashboard-glance-item--danger span {
+  color: var(--red);
+}
+
+/* ---- Second / later definition (this is what was actually rendering) ---- */
+.dashboard-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--sp-5);
+  margin-bottom: var(--sp-6);
+}
+
+.stat-card {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.stat-card__title {
+  font-size: var(--fs-component-h4);
+  font-weight: var(--fw-semibold);
+  color: var(--g900);
+  margin: 0;
+}
+
+.stat-card__value {
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: var(--fw-extrabold);
+  color: var(--g900);
+  margin: var(--sp-3) 0;
+}
+
+.stat-card__sub {
+  color: var(--g500);
+  font-size: var(--fs-card-body);
+}
+
+.dashboard-columns-grid {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: var(--sp-5);
+  margin-bottom: var(--sp-6);
+}
+
+.dashboard-columns-grid .card {
+  min-height: 420px;
+}
+
+.dashboard-glance-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-8);
+  margin-top: var(--sp-6);
+}
+
+.dashboard-glance-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.dashboard-glance-item div {
+  font-family: var(--font-display);
+  font-size: 42px;
+  font-weight: var(--fw-extrabold);
+}
+
+.dashboard-glance-item p {
+  margin-top: var(--sp-2);
+  font-size: var(--fs-section-body);
+}
+
+/* NOTE: these two rules override .page-header__title / .page-header__subtitle
+   GLOBALLY (same selector as portal-layout.css, no extra scoping in the
+   source file) — meaning Profile and Calendar pages, which also use
+   .page-header, were inheriting this 64px/24px dashboard styling too,
+   since CSS doesn't know "this page is the dashboard." If that's not
+   intended, this rule needs a scoping class added (e.g. wrap the
+   dashboard page root in a `.dashboard-page` class and prefix this
+   selector with it) before splitting further. Keeping the selector
+   exactly as-is per your "do not modify visual behavior" rule, but
+   flagging since this is a real risk for the other two pages. */
+.page-header__title {
+  font-size: 64px;
+  line-height: 1;
+  margin-bottom: var(--sp-2);
+}
+
+.page-header__subtitle {
+  font-size: 24px;
+  color: var(--g500);
+}
+
+.dashboard-columns-grid .profile-section__title {
+  font-size: 36px;
+}
+
+.dashboard-columns-grid .profile-section__subtitle {
+  margin-top: var(--sp-2);
+}
+
+/* --------------------------------------------------------------------
+   Engagement card
+   -------------------------------------------------------------------- */
+.engagement-card {
+  border: 1px solid var(--border);
+  border-radius: var(--r16);
+  padding: var(--sp-5);
+  background: var(--g50);
+}
+
+.engagement-card + .engagement-card {
+  margin-top: var(--sp-4);
+}
+
+.engagement-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.engagement-card__title {
+  font-weight: var(--fw-bold);
+  color: var(--g900);
+}
+
+.engagement-card__subtitle {
+  color: var(--g500);
+  margin-top: var(--sp-1);
+}
+
+/* --------------------------------------------------------------------
+   Month glance
+   -------------------------------------------------------------------- */
+.month-glance-card {
+  text-align: center;
+}
+
+.month-glance-number {
+  font-size: 48px;
+  font-family: var(--font-display);
+  font-weight: var(--fw-extrabold);
+}
+
+.month-glance-number--success {
+  color: var(--green);
+}
+
+.month-glance-number--warning {
+  color: var(--amber);
+}
+
+.month-glance-number--danger {
+  color: var(--red);
+}
+
+/* --------------------------------------------------------------------
+   Stat icon (used by .stat-card--icon variant)
+   -------------------------------------------------------------------- */
+.stat-card--icon {
+  text-align: center;
+  align-items: center;
+}
+
+.stat-icon {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--p50);
+  font-size: 28px;
+  margin-bottom: var(--sp-4);
+}
+
+/* --------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------- */
+@media (max-width: 1200px) {
+  .dashboard-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dashboard-columns-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-glance-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page-header__title {
+    font-size: 42px;
+  }
+}

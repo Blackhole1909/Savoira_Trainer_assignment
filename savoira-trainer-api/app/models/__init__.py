@@ -1,0 +1,1 @@
+from app.models.competency import TrainerCompetency

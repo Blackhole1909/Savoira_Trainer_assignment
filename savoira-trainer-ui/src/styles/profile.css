@@ -1,0 +1,263 @@
+/* ==========================================================================
+   Savoira DS v1.0 — Profile
+   ========================================================================== */
+
+.profile-strength {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--r20);
+  padding: var(--sp-5);
+  box-shadow: var(--sh-sm);
+  min-width: 280px;
+}
+
+.profile-strength__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-4);
+}
+
+.profile-strength__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-card-h3);
+  font-weight: var(--fw-extrabold);
+  margin: 0;
+}
+
+.profile-strength__score {
+  color: var(--p);
+  font-family: var(--font-display);
+  font-size: var(--fs-card-h3);
+  font-weight: var(--fw-extrabold);
+}
+
+.progress-track {
+  background: var(--p50);
+  border-radius: var(--r10);
+  height: var(--sp-3);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--p), var(--ph));
+  border-radius: var(--r10);
+}
+
+.legend-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-2);
+  margin-top: var(--sp-4);
+}
+
+.legend-pill {
+  height: var(--sp-3);
+  border-radius: var(--r10);
+}
+
+.legend-pill--primary {
+  background: var(--p100);
+}
+
+.legend-pill--secondary {
+  background: var(--pb);
+}
+
+.legend-pill--accent {
+  background: var(--g100);
+}
+
+.profile-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  gap: var(--sp-6);
+}
+
+.profile-sidebar,
+.profile-main {
+  display: grid;
+  gap: var(--sp-5);
+}
+
+.profile-summary-card {
+  display: grid;
+  gap: var(--sp-4);
+  text-align: center;
+}
+
+.profile-summary-avatar {
+  width: 88px;
+  height: 88px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: var(--g100);
+  display: grid;
+  place-items: center;
+  color: var(--g300);
+  font-family: var(--font-display);
+  font-size: 28px;
+}
+
+.profile-summary-name {
+  font-family: var(--font-display);
+  font-size: var(--fs-card-h3);
+  margin: 0;
+}
+
+.profile-summary-role,
+.profile-summary-location {
+  color: var(--g500);
+  margin: 0;
+}
+
+.profile-summary-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-2);
+}
+
+.profile-section {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--r20);
+  padding: var(--sp-5);
+  box-shadow: var(--sh-sm);
+}
+
+.profile-section__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-5);
+}
+
+.profile-section__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-card-h3);
+  margin: 0;
+}
+
+.profile-section__subtitle {
+  color: var(--g500);
+  font-size: var(--fs-hero-body);
+}
+
+.profile-field-grid {
+  display: grid;
+  gap: var(--sp-4);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.profile-field {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.profile-field__label {
+  font-family: var(--font-body);
+  font-size: var(--fs-field-label);
+  color: var(--g500);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.profile-field__value {
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--g50);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r12);
+  color: var(--g900);
+  font-family: var(--font-body);
+  font-size: var(--fs-input-value);
+}
+
+.profile-field--full {
+  grid-column: 1 / -1;
+}
+
+.profile-competencies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+}
+
+.profile-competency {
+  background: var(--p50);
+  color: var(--p);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--r-pill);
+  font-family: var(--font-body);
+  font-size: var(--fs-card-body);
+}
+
+.profile-competency-add {
+  align-self: center;
+}
+
+/* --------------------------------------------------------------------
+   Profile strength circle (SVG ring)
+   -------------------------------------------------------------------- */
+.profile-strength-card {
+  align-items: center;
+  text-align: center;
+}
+
+.profile-circle {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  margin: auto;
+}
+
+.profile-circle svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.profile-circle-bg {
+  fill: none;
+  stroke: var(--g100);
+  stroke-width: 10;
+}
+
+.profile-circle-fill {
+  fill: none;
+  stroke: var(--p);
+  stroke-width: 10;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.4s ease;
+}
+
+.profile-circle-value {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: var(--fw-extrabold);
+  color: var(--p);
+}
+
+/* NOTE: .profile-avatar-wrapper, .profile-avatar, and
+   .profile-avatar-upload were listed in your target spec for this file
+   but were NOT present anywhere in the source global.css — only
+   .profile-summary-avatar exists. Not invented here; flagging so you can
+   confirm whether these were meant to exist (e.g. for an upload-on-hover
+   interaction not yet styled) or whether the spec list was aspirational. */
+
+/* NOTE: .stat-card--icon and .stat-icon (used by an "ICON STATS" block
+   in the source, directly adjacent to the profile-circle rules) were
+   kept in dashboard.css instead of here, since they extend the base
+   .stat-card class which lives in dashboard.css and your spec's
+   dashboard.css selector list explicitly includes .stat-icon. If these
+   icon stats are actually used on the Profile page in your JSX, you'll
+   need to import dashboard.css there too, or move .stat-icon here —
+   flagging rather than guessing which page actually uses it. */

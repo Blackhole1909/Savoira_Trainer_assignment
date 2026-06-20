@@ -1,0 +1,87 @@
+/* ==========================================================================
+   Savoira DS v1.0 — Portal Layout
+   Shared shell + page-header + grid/stack utilities used across portal pages.
+   ========================================================================== */
+
+/* Portal layout: sidebar + content wrapper used across app */
+.portal-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.portal-content {
+  flex: 1 1 auto;
+  padding: var(--sp-8);
+  background: transparent;
+}
+
+.page-header {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: var(--sp-8);
+}
+
+.page-header__main {
+  min-width: 0;
+}
+
+/* NOTE — duplicate selector found in source global.css:
+   .page-header__title and .page-header__subtitle were each defined twice:
+   1) original definition (below, kept as base)
+   2) a second definition inside the later "DASHBOARD" section of the
+      source file, which OVERRODE these with different values (64px/24px
+      title/subtitle sizes + a max-width 1200px media query dropping title
+      to 42px). Because the dashboard block appeared later in the cascade,
+      its values were the ones actually winning in the browser.
+   I have NOT silently merged these — see dashboard.css, which keeps the
+   later override scoped using a more specific selector so both rules are
+   preserved without one silently clobbering the other across all pages
+   that use .page-header (Profile/Calendar also use this class and were
+   visually inheriting the 64px dashboard override before this split).
+   Flagging this for your review — confirm whether ALL pages should have
+   the 64px hero-style header, or only the Dashboard. */
+.page-header__title {
+  font-size: var(--fs-section-h2);
+  font-weight: var(--fw-extrabold);
+  line-height: 1.05;
+  margin-bottom: var(--sp-3);
+}
+
+.page-header__subtitle {
+  color: var(--g500);
+  font-family: var(--font-body);
+  font-size: var(--fs-hero-body);
+  max-width: 55ch;
+}
+
+.grid-cards {
+  display: grid;
+  gap: var(--sp-5);
+}
+
+.grid-cards--compact {
+  gap: var(--sp-3);
+}
+
+/* NOTE: .stack-xs and .stack-lg are listed in your target spec for this
+   file but were never defined in the source global.css — only
+   .stack-sm and .stack-md existed. Moved those two as-is; flagging the
+   missing two so you can confirm whether they should be added (and with
+   what spacing token) or whether the spec list was aspirational. */
+.stack-sm > * + * {
+  margin-top: var(--sp-3);
+}
+
+.stack-md > * + * {
+  margin-top: var(--sp-4);
+}
+
+/* --------------------------------------------------------------------
+   Responsive layout helpers
+   -------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .page-header__title {
+    font-size: 42px;
+  }
+}

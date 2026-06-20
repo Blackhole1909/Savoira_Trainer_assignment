@@ -1,0 +1,296 @@
+/* ==========================================================================
+   Savoira DS v1.0 — Home (public hero + search)
+   Section 5.2 — Route: / · Auth Required: No
+   RULE: No hex values or raw rgba() literals below this line.
+   ========================================================================== */
+
+.home-page {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  background: linear-gradient(
+    180deg,
+    var(--g900) 0%,
+    var(--pd) 35%,
+    var(--bg) 100%
+  );
+}
+
+.home-glow {
+  position: absolute;
+  top: 160px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 900px;
+  height: 900px;
+  border-radius: 50%;
+
+  background: var(--p50-tint);
+  filter: blur(140px);
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------
+   Topbar
+   -------------------------------------------------------------------- */
+.home-topbar {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1100px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: var(--sp-6) var(--sp-8);
+}
+
+.home-logo {
+  font-family: var(--font-display);
+  font-weight: var(--fw-extrabold);
+  font-size: 20px;
+  letter-spacing: 1.5px;
+  color: var(--white);
+}
+
+.home-signin-btn {
+  height: var(--h-button);
+  padding: 0 var(--sp-5);
+  border-radius: var(--r10);
+  border: 1.5px solid var(--pb);
+
+  background: var(--p50-tint);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: var(--fs-button);
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+
+  transition: background var(--dur-button-bg) var(--ease-standard),
+    box-shadow var(--dur-button-shadow) var(--ease-standard);
+}
+
+.home-signin-btn:hover {
+  background: var(--pb-tint);
+}
+
+/* --------------------------------------------------------------------
+   Hero
+   -------------------------------------------------------------------- */
+.home-hero {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  max-width: 780px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  padding: var(--sp-16) var(--sp-8) var(--sp-24);
+}
+
+.home-eyebrow {
+  display: inline-block;
+  margin: 0 0 var(--sp-5);
+  padding: var(--sp-2) var(--sp-4);
+
+  border-radius: var(--r-pill);
+  border: 1.5px solid var(--pb);
+  background: var(--p50-tint);
+
+  color: var(--pl);
+  font-family: var(--font-body);
+  font-size: var(--fs-eyebrow);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.home-h1 {
+  margin: 0 0 var(--sp-5);
+
+  font-family: var(--font-display);
+  font-size: var(--fs-hero-h1);
+  font-weight: var(--fw-extrabold);
+  line-height: 1.1;
+  color: var(--white);
+}
+
+.home-hero-body {
+  max-width: 560px;
+  margin: 0 0 var(--sp-10);
+
+  font-family: var(--font-body);
+  font-size: var(--fs-hero-body);
+  font-weight: var(--fw-regular);
+  line-height: 1.6;
+  color: var(--g300);
+}
+
+/* --------------------------------------------------------------------
+   Search
+   -------------------------------------------------------------------- */
+.home-search {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+}
+
+.home-search-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+
+  height: var(--h-button-hero);
+  padding: 0 var(--sp-3) 0 var(--sp-5);
+
+  background: var(--white);
+  border-radius: var(--r-pill);
+  box-shadow: var(--sh-lg);
+}
+
+.home-search-icon {
+  flex-shrink: 0;
+  color: var(--g300);
+}
+
+.home-search-input {
+  flex: 1;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+
+  font-family: var(--font-body);
+  font-size: var(--fs-input-value);
+  color: var(--g900);
+}
+
+.home-search-input::placeholder {
+  color: var(--g300);
+}
+
+.home-search-btn {
+  flex-shrink: 0;
+  height: var(--h-button);
+  padding: 0 var(--sp-5);
+
+  border: none;
+  border-radius: var(--r-pill);
+  background: var(--p);
+
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: var(--fs-button);
+  font-weight: var(--fw-bold);
+  cursor: pointer;
+
+  box-shadow: var(--sh-p);
+  transition: background var(--dur-button-bg) var(--ease-standard),
+    box-shadow var(--dur-button-shadow) var(--ease-standard),
+    transform var(--dur-button-transform) var(--ease-standard);
+}
+
+.home-search-btn:hover {
+  background: var(--ph);
+  box-shadow: var(--sh-p-hover);
+}
+
+.home-search-btn:active {
+  transform: scale(0.98);
+}
+
+.home-search-suggestions {
+  position: absolute;
+  z-index: 900;
+  top: calc(100% + var(--sp-2));
+  left: 0;
+  right: 0;
+
+  margin: 0;
+  padding: var(--sp-2);
+  list-style: none;
+
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--r14);
+  box-shadow: var(--sh-md);
+
+  text-align: left;
+  overflow: hidden;
+}
+
+.home-suggestion {
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r9);
+
+  font-family: var(--font-body);
+  font-size: var(--fs-section-body);
+  color: var(--g700);
+  cursor: pointer;
+
+  transition: background var(--dur-sidebar-link) var(--ease-standard);
+}
+
+.home-suggestion--active,
+.home-suggestion:hover {
+  background: var(--p50);
+  color: var(--p);
+}
+
+/* --------------------------------------------------------------------
+   Popular topic chips
+   -------------------------------------------------------------------- */
+.home-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+
+  margin-top: var(--sp-8);
+}
+
+.home-chip-label {
+  font-family: var(--font-body);
+  font-size: var(--fs-card-body);
+  font-weight: var(--fw-medium);
+  color: var(--g300);
+  margin-right: var(--sp-1);
+}
+
+.home-chip:hover {
+  background: var(--pb-tint);
+}
+
+/* --------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------- */
+@media (max-width: 560px) {
+  .home-search-bar {
+    flex-wrap: wrap;
+    height: auto;
+    padding: var(--sp-3);
+    border-radius: var(--r16);
+  }
+
+  .home-search-input {
+    width: 100%;
+    order: 1;
+  }
+
+  .home-search-btn {
+    width: 100%;
+    order: 2;
+  }
+}

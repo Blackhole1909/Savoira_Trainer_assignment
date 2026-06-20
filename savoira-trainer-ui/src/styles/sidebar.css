@@ -1,0 +1,151 @@
+/* =========================================================
+   SIDEBAR
+   ========================================================= */
+
+.sidebar {
+  width: 260px;
+  min-width: 260px;
+  min-height: 100vh;
+
+  background: var(--g900);
+
+  padding: var(--sp-6);
+
+  display: flex;
+  flex-direction: column;
+
+  position: sticky;
+  top: 0;
+}
+
+/* =========================================================
+   LOGO
+   ========================================================= */
+
+.sidebar-logo {
+  font-family: var(--font-display);
+  font-size: var(--fs-section-h2);
+  font-weight: var(--fw-extrabold);
+  color: var(--white);
+
+  margin-bottom: var(--sp-8);
+}
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+
+  margin-top: var(--sp-4);
+}
+
+.sidebar__link {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+
+  width: 100%;
+
+  padding: var(--sp-4);
+
+  border-radius: var(--r12);
+
+  text-decoration: none;
+
+  color: var(--g300);
+
+  font-family: var(--font-body);
+  font-size: var(--fs-section-body);
+  font-weight: var(--fw-medium);
+
+  transition:
+    background var(--dur-sidebar-link),
+    color var(--dur-sidebar-link),
+    transform var(--dur-button-transform);
+}
+
+.sidebar__link svg {
+  flex-shrink: 0;
+}
+
+.sidebar__link:hover {
+  background: var(--pd);
+  color: var(--white);
+}
+
+.sidebar__link:active {
+  transform: scale(0.98);
+}
+
+.sidebar__link--active {
+  background: linear-gradient(
+    135deg,
+    var(--p),
+    var(--ph)
+  );
+
+  color: var(--white);
+
+  box-shadow: var(--sh-p);
+}
+
+/* =========================================================
+   LOGOUT BUTTON
+   ========================================================= */
+
+.sidebar-logout {
+  margin-top: auto;
+
+  width: 100%;
+}
+
+.sidebar-logout.btn {
+  justify-content: center;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1024px) {
+
+  .sidebar {
+    width: 220px;
+    min-width: 220px;
+  }
+
+  .sidebar-logo {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .sidebar {
+    width: 88px;
+    min-width: 88px;
+
+    padding: var(--sp-4);
+  }
+
+  .sidebar-logo {
+    display: none;
+  }
+
+  .sidebar__link {
+    justify-content: center;
+    padding: var(--sp-3);
+  }
+
+  .sidebar__link span {
+    display: none;
+  }
+
+  .sidebar-logout {
+    padding: var(--sp-3);
+  }
+}

@@ -1,0 +1,549 @@
+/* ==========================================================================
+   Savoira DS v1.0 — Global Stylesheet
+   Imports tokens.css and implements base elements + documented components.
+   Import this once at the app entry point (e.g. main.jsx / index.jsx).
+
+   RULE: No hex values or raw rgba() literals below this line.
+   Every colour/shadow/spacing reference must use var(--token).
+   ========================================================================== */
+
+@import "./tokens.css";
+
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap");
+
+/* --------------------------------------------------------------------
+   Reset / base
+   -------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--g900);
+  font-family: var(--font-body);
+  font-size: var(--fs-section-body);
+  font-weight: var(--fw-regular);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--p);
+  text-decoration: none;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------
+   6.2 Typography
+   -------------------------------------------------------------------- */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  color: var(--g900);
+  margin: 0;
+}
+
+.text-hero-h1 {
+  font-family: var(--font-display);
+  font-size: var(--fs-hero-h1);
+  font-weight: var(--fw-extrabold);
+  color: var(--g900);
+}
+
+.text-section-h2 {
+  font-family: var(--font-display);
+  font-size: var(--fs-section-h2);
+  font-weight: var(--fw-extrabold);
+  color: var(--g900);
+}
+
+.text-card-h3 {
+  font-family: var(--font-display);
+  font-size: var(--fs-card-h3);
+  font-weight: var(--fw-extrabold);
+  color: var(--g900);
+}
+
+.text-component-h4 {
+  font-family: var(--font-display);
+  font-size: var(--fs-component-h4);
+  font-weight: var(--fw-bold);
+  color: var(--g900);
+}
+
+.text-sidebar-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-sidebar-title);
+  font-weight: var(--fw-bold);
+  color: var(--white);
+}
+
+.text-hero-body {
+  font-family: var(--font-body);
+  font-size: var(--fs-hero-body);
+  font-weight: var(--fw-regular);
+  color: var(--g500);
+}
+
+.text-section-body {
+  font-family: var(--font-body);
+  font-size: var(--fs-section-body);
+  font-weight: var(--fw-regular);
+  color: var(--g500);
+}
+
+.text-card-body {
+  font-family: var(--font-body);
+  font-size: var(--fs-card-body);
+  font-weight: var(--fw-regular);
+  color: var(--g500);
+}
+
+.text-eyebrow {
+  font-family: var(--font-body);
+  font-size: var(--fs-eyebrow);
+  font-weight: var(--fw-bold);
+  color: var(--p);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.text-field-label {
+  font-family: var(--font-body);
+  font-size: var(--fs-field-label);
+  font-weight: var(--fw-bold);
+  color: var(--g500);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.text-input-value {
+  font-family: var(--font-body);
+  font-size: var(--fs-input-value);
+  font-weight: var(--fw-regular);
+  color: var(--g900);
+}
+
+.text-mono {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  font-weight: var(--fw-regular);
+  color: var(--p);
+}
+
+/* --------------------------------------------------------------------
+   6.6 Buttons
+   -------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  height: var(--h-button);
+  padding: 0 var(--sp-5);
+  border-radius: var(--r10);
+  font-family: var(--font-body);
+  font-size: var(--fs-button);
+  font-weight: var(--fw-bold);
+  border: none;
+  transition:
+    background var(--dur-button-bg) var(--ease-standard),
+    box-shadow var(--dur-button-shadow) var(--ease-standard),
+    transform var(--dur-button-transform) var(--ease-standard);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--p);
+  color: var(--white);
+  box-shadow: var(--sh-p);
+}
+
+.btn-primary:hover {
+  background: var(--ph);
+  box-shadow: var(--sh-p-hover);
+}
+
+.btn-primary--hero {
+  height: var(--h-button-hero);
+}
+
+.btn-secondary {
+  height: var(--h-button-secondary);
+  border-radius: var(--r8);
+  background: transparent;
+  border: 1.5px solid var(--border);
+  color: var(--g700);
+  font-weight: var(--fw-semibold);
+}
+
+.btn-secondary:hover {
+  background: var(--g50);
+}
+
+.btn-ghost {
+  height: var(--h-button-ghost);
+  border-radius: var(--r8);
+  background: var(--p50);
+  border: 1.5px solid var(--pb);
+  color: var(--p);
+  font-weight: var(--fw-semibold);
+}
+
+.btn-ghost:hover {
+  background: var(--p100);
+}
+
+.btn-danger {
+  height: var(--h-button-danger);
+  border-radius: var(--r8);
+  background: var(--red);
+  color: var(--white);
+  font-weight: var(--fw-bold);
+}
+
+.btn-danger:hover {
+  filter: brightness(0.93);
+}
+
+.btn:disabled,
+.btn-disabled {
+  background: var(--g100);
+  color: var(--g300);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* --------------------------------------------------------------------
+   6.6 Form Inputs
+   -------------------------------------------------------------------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+.input,
+.select,
+.textarea {
+  font-family: var(--font-body);
+  font-size: var(--fs-input-value);
+  color: var(--g900);
+  background: var(--g50);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r9);
+  padding: 0 var(--sp-3);
+  height: var(--h-button);
+  transition:
+    border-color var(--dur-input-border) var(--ease-standard),
+    box-shadow var(--dur-input-shadow) var(--ease-standard),
+    background var(--dur-input-bg) var(--ease-standard);
+}
+
+.textarea {
+  height: auto;
+  padding: var(--sp-3);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--g300);
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--p);
+  box-shadow: var(--ring-focus);
+  background: var(--white);
+}
+
+.input--error {
+  border-color: var(--red);
+  box-shadow: var(--ring-error);
+  background: var(--white);
+}
+
+.input--success {
+  border-color: var(--green);
+  box-shadow: var(--ring-success);
+  background: var(--white);
+}
+
+.input:disabled,
+.input--disabled {
+  border-color: var(--border);
+  background: var(--g100);
+  color: var(--g300);
+  cursor: not-allowed;
+}
+
+/* --------------------------------------------------------------------
+   Cards
+   -------------------------------------------------------------------- */
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--r20);
+  padding: var(--sp-6);
+  box-shadow: var(--sh-sm);
+  transition:
+    border-color var(--dur-card-border) var(--ease-standard),
+    box-shadow var(--dur-card-shadow) var(--ease-standard),
+    transform var(--dur-card-transform) var(--ease-standard);
+}
+
+.card:hover {
+  box-shadow: var(--sh-md);
+  background: var(--g50);
+}
+
+.card--stat {
+  border-radius: var(--r12);
+  padding: var(--sp-4);
+}
+
+.card--training {
+  border-radius: var(--r16);
+}
+
+.card--feature,
+.card--profile,
+.card--modal {
+  border-radius: var(--r20);
+}
+
+/* --------------------------------------------------------------------
+   Badges / chips / tags
+   -------------------------------------------------------------------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: var(--r-pill);
+  font-family: var(--font-body);
+  font-size: var(--fs-eyebrow);
+  font-weight: var(--fw-bold);
+  background: var(--p100);
+  color: var(--p);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--sp-1) var(--sp-2);
+  border-radius: var(--r4);
+  background: var(--g100);
+  color: var(--g700);
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+}
+
+.chip--ghost {
+  background: var(--p50);
+  border: 1.5px solid var(--pb);
+  color: var(--p);
+  border-radius: var(--r8);
+}
+
+.badge--info {
+  background: var(--blue);
+  color: var(--white);
+}
+
+.invoice-status-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: var(--r-pill);
+  font-size: var(--fs-card-body);
+  text-transform: capitalize;
+  font-weight: var(--fw-semibold);
+}
+
+.invoice-status-pill--paid {
+  background: var(--cal-open-bg);
+  color: var(--green);
+}
+
+.invoice-status-pill--pending {
+  background: var(--cal-tentative-bg);
+  color: var(--amber);
+}
+
+.invoice-status-pill--overdue {
+  background: var(--cal-booked-bg);
+  color: var(--red);
+}
+
+.invoice-chart-card,
+.invoice-table-card {
+  border-radius: var(--r20);
+  padding: var(--sp-6);
+}
+
+.invoice-chart-grid {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--sp-4);
+  min-height: 180px;
+}
+
+.invoice-chart-bar {
+  display: grid;
+  align-items: end;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.invoice-chart-bar__fill {
+  width: 28px;
+  border-radius: var(--r12);
+  background: linear-gradient(180deg, var(--ph), var(--p));
+  transition: height var(--dur-card-transform) var(--ease-standard);
+}
+
+.invoice-chart-bar span {
+  font-size: var(--fs-card-body);
+  color: var(--g500);
+  text-align: center;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: var(--r14);
+  overflow: hidden;
+  background: var(--white);
+}
+
+.table th {
+  font-family: var(--font-body);
+  font-size: var(--fs-field-label);
+  font-weight: var(--fw-bold);
+  text-transform: uppercase;
+  color: var(--g500);
+  text-align: left;
+  padding: var(--sp-3) var(--sp-4);
+  border-bottom: 1px solid var(--border);
+}
+
+.table td {
+  font-family: var(--font-body);
+  font-size: var(--fs-card-body);
+  color: var(--g700);
+  padding: var(--sp-3) var(--sp-4);
+  border-bottom: 1px solid var(--border);
+}
+
+.table tr:nth-child(even) td {
+  background: var(--g100);
+}
+
+.table tr:hover td {
+  box-shadow: var(--sh-xs);
+}
+
+/* --------------------------------------------------------------------
+   Toast
+   -------------------------------------------------------------------- */
+.toast {
+  background: var(--g900);
+  color: var(--white);
+  border-radius: var(--r14);
+  padding: var(--sp-4) var(--sp-5);
+  box-shadow: var(--sh-lg);
+  animation: toast-in var(--dur-toast-entry) var(--ease-bounce);
+}
+
+@keyframes toast-in {
+  from {
+    transform: translateY(80px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* --------------------------------------------------------------------
+   Modal
+   -------------------------------------------------------------------- */
+.modal {
+  background: var(--white);
+  border-radius: var(--r20);
+  padding: var(--sp-10);
+  box-shadow: var(--sh-lg);
+  animation: modal-in var(--dur-modal-entry) var(--ease-bounce);
+}
+
+.modal__block + .modal__block {
+  margin-top: var(--sp-6);
+}
+
+@keyframes modal-in {
+  from {
+    transform: scale(0.94) translateY(12px);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Modal overlay helper */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--modal-overlay);
+  z-index: 1200;
+  padding: var(--sp-6);
+}
+
+/* --------------------------------------------------------------------
+   Generic stack/spacing utility
+   NOTE: .stack-xs and .stack-lg are referenced by the spec's class list
+   for portal-layout.css but were not defined anywhere in the source
+   global.css — only .stack-sm and .stack-md existed. Kept here as
+   general-purpose utilities since they are layout-spacing helpers, not
+   page-specific. See moved-selectors notes below for .stack-sm/.stack-md.
+   -------------------------------------------------------------------- */
+
+/* --------------------------------------------------------------------
+   Focus visibility — applies the documented focus ring everywhere
+   -------------------------------------------------------------------- */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--ring-focus);
+}

@@ -1,0 +1,35 @@
+.calendar-header {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+
+  margin-bottom: 12px;
+
+  text-align: center;
+
+  color: var(--g500);
+  font-weight: 600;
+}
+
+.calendar-grid {
+  display: grid;
+
+  grid-template-columns: repeat(7, 1fr);
+
+  gap: 12px;
+}
+
+.calendar-day {
+  height: 90px;
+
+  border-radius: var(--r12);
+
+  border: 1px solid var(--border);
+
+  background: var(--white);
+
+  padding: 12px;
+}
+
+.empty {
+  visibility: hidden;
+}

@@ -1,0 +1,160 @@
+/* ==========================================================================
+   Savoira DS v1.0 — Design Tokens
+   Section 6 — Frontend Style Guide
+   This file declares ONLY custom properties. No selectors, no rules.
+   Import this globally before global.css.
+   ========================================================================== */
+
+:root {
+  /* --------------------------------------------------------------------
+     6.1 Colour Palette — Brand Purple
+     -------------------------------------------------------------------- */
+  --p: #663795;      /* Primary — CTAs, active states, links, focus rings */
+  --ph: #7d44b3;     /* Hover state for primary buttons only */
+  --pd: #4a266b;     /* Pressed/active, dark hero gradients */
+  --pl: #9b6ec9;     /* Light purple — accent text on dark backgrounds */
+  --p50: #f4eff9;    /* Ghost button fill, subtle chip backgrounds (rgba .07) */
+  --p100: #e8dcf3;   /* Badge and muted tint backgrounds (rgba .13) */
+  --pb: #d4c2ec;     /* Border for purple-adjacent UI (rgba .20) */
+
+  /* --------------------------------------------------------------------
+     6.1 Neutral Scale — Warm Lavender
+     -------------------------------------------------------------------- */
+  --g900: #1a1523;   /* Primary headings, sidebar background, dark UI */
+  --g700: #3d3650;   /* Secondary headings, strong labels, table text */
+  --g500: #6b6484;   /* Body copy, descriptions, metadata */
+  --g300: #a8a3bc;   /* Placeholders, disabled labels, subtle meta */
+  --g200: #c7c2d6;   /* Weekend calendar text (derived neutral, between g300/g100) */
+  --g100: #eeebf8;   /* Code chips, striped table rows, subtle chips */
+  --g50: #f7f5fc;    /* Input resting background, card hover fill */
+  --bg: #f9f8fd;     /* Page-level background only — not card surfaces */
+  --white: #ffffff;  /* Card surfaces, focused inputs, modals */
+  --border: #e4dff5; /* All borders — cards, inputs, dividers */
+
+  /* --------------------------------------------------------------------
+     6.1 Semantic — Status Colours
+     -------------------------------------------------------------------- */
+  --green: #16a34a;  /* Success, paid, calendar open day */
+  --amber: #d97706;  /* Warning, pending, calendar tentative day */
+  --red: #dc2626;    /* Error, overdue, calendar booked/unavailable day */
+  --blue: #2563eb;   /* Info, online delivery mode badge */
+
+  /* --------------------------------------------------------------------
+     6.6 Calendar Day State — derived rgba tints (kept as tokens so no
+     component ever writes rgba(...) inline)
+     -------------------------------------------------------------------- */
+  --cal-open-bg: rgba(22, 163, 74, 0.08);
+  --cal-open-border: rgba(22, 163, 74, 0.20);
+  --cal-booked-bg: rgba(220, 38, 38, 0.08);
+  --cal-booked-border: rgba(220, 38, 38, 0.20);
+  --cal-tentative-bg: rgba(217, 119, 6, 0.08);
+  --cal-tentative-border: rgba(217, 119, 6, 0.20);
+
+  /* Other documented rgba tints derived from base tokens */
+  --p50-tint: rgba(102, 55, 149, 0.07);   /* ghost button fill tint */
+  --p100-tint: rgba(102, 55, 149, 0.13);  /* badge / muted tint */
+  --pb-tint: rgba(102, 55, 149, 0.20);    /* purple-adjacent border tint */
+
+  /* --------------------------------------------------------------------
+     6.2 Typography — font families
+     -------------------------------------------------------------------- */
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-mono: "DM Mono", monospace;
+
+  /* Font sizes (fixed + clamp per spec) */
+  --fs-hero-h1: clamp(36px, 5vw, 60px);
+  --fs-section-h2: clamp(28px, 4vw, 46px);
+  --fs-card-h3: 23px;            /* 22–24px range, midpoint */
+  --fs-component-h4: 17px;       /* 16–18px range, midpoint */
+  --fs-sidebar-title: 14.5px;    /* 14–15px range, midpoint */
+  --fs-hero-body: 16.5px;        /* 16–17px range, midpoint */
+  --fs-section-body: 14.5px;     /* 14–15px range, midpoint */
+  --fs-card-body: 13px;
+  --fs-eyebrow: 11px;
+  --fs-field-label: 10px;
+  --fs-input-value: 13.25px;     /* 13–13.5px range, midpoint */
+  --fs-button: 13.5px;           /* 13–14px range, midpoint */
+  --fs-mono: 11.75px;            /* 11.5–12px range, midpoint */
+
+  /* Font weights */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-extrabold: 800;
+  --fw-light: 300;
+
+  /* --------------------------------------------------------------------
+     6.3 Spacing Scale (base-4)
+     -------------------------------------------------------------------- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+  --sp-16: 64px;
+  --sp-24: 96px;
+
+  /* --------------------------------------------------------------------
+     6.4 Border Radius
+     -------------------------------------------------------------------- */
+  --r4: 4px;
+  --r8: 8px;
+  --r9: 9px;
+  --r10: 10px;
+  --r12: 12px;
+  --r14: 14px;
+  --r16: 16px;
+  --r20: 20px;
+  --r-pill: 100px;
+
+  /* --------------------------------------------------------------------
+     6.5 Shadows
+     -------------------------------------------------------------------- */
+  --sh-xs: 0 1px 2px rgba(26, 21, 35, 0.05);
+  --sh-sm: 0 2px 8px rgba(26, 21, 35, 0.07);
+  --sh-md: 0 6px 20px rgba(26, 21, 35, 0.08);
+  --sh-lg: 0 16px 48px rgba(26, 21, 35, 0.10);
+  --sh-p: 0 8px 30px rgba(102, 55, 149, 0.25);
+  --sh-p-hover: 0 16px 48px rgba(102, 55, 149, 0.22);
+  --ring-focus: 0 0 0 3px rgba(102, 55, 149, 0.10);
+  --ring-error: 0 0 0 3px rgba(220, 38, 38, 0.10);
+  --ring-success: 0 0 0 3px rgba(22, 163, 74, 0.10);
+
+  /* --------------------------------------------------------------------
+     6.6 Component dimensions
+     -------------------------------------------------------------------- */
+  --h-button: 36px;
+  --h-button-hero: 46px;
+  --h-button-secondary: 35px;   /* 34–36px range, midpoint */
+  --h-button-ghost: 35px;
+  --h-button-danger: 35px;
+
+  /* --------------------------------------------------------------------
+     6.7 Animation — durations & easings
+     -------------------------------------------------------------------- */
+  --ease-standard: ease;
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --dur-button-bg: 0.15s;
+  --dur-button-shadow: 0.15s;
+  --dur-button-transform: 0.10s;
+
+  --dur-card-border: 0.20s;
+  --dur-card-shadow: 0.22s;
+  --dur-card-transform: 0.20s;
+
+  --dur-input-border: 0.15s;
+  --dur-input-shadow: 0.15s;
+  --dur-input-bg: 0.15s;
+
+  --dur-modal-entry: 0.22s;
+  --dur-toast-entry: 0.3s;
+  --dur-sidebar-link: 0.15s;
+  --modal-overlay: rgba(26,21,35,.45);
+}

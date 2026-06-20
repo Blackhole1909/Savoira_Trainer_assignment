@@ -1,0 +1,46 @@
+/* ============================================================
+   src/components/Badge/StatusBadge.css
+   ============================================================ */
+.badge-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-1);
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: var(--r-pill);
+  font-family: var(--font-body);
+  font-size: var(--fs-eyebrow);
+  font-weight: var(--fw-bold);
+  white-space: nowrap;
+  line-height: 1.6;
+}
+
+.badge-status--green {
+  background: var(--cal-open-bg);
+  color: var(--green);
+}
+
+.badge-status--amber {
+  background: var(--cal-tentative-bg);
+  color: var(--amber);
+}
+
+.badge-status--red {
+  background: var(--cal-booked-bg);
+  color: var(--red);
+}
+
+.badge-status--blue {
+  background: rgba(37, 99, 235, 0.08);
+  color: var(--blue);
+}
+
+.badge-status--purple {
+  background: var(--p100);
+  color: var(--p);
+}
+
+.badge-status--gray {
+  background: var(--g100);
+  color: var(--g500);
+}

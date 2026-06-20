@@ -1,0 +1,78 @@
+services:
+
+  savoira-db:
+    image: postgres:16
+
+    container_name: savoira-db
+
+    env_file:
+      - ./savoira-trainer-api/.env
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U savoira_user -d savoira"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+    networks:
+      - savoira_net
+
+  savoira-trainer-api:
+
+    build:
+      context: ./savoira-trainer-api
+
+    container_name: savoira-trainer-api
+
+    env_file:
+      - ./savoira-trainer-api/.env
+
+    ports:
+      - "8000:8000"
+
+    depends_on:
+      savoira-db:
+        condition: service_healthy
+
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+    networks:
+      - savoira_net
+
+  savoira-trainer-ui:
+
+    build:
+      context: ./savoira-trainer-ui
+
+    container_name: savoira-trainer-ui
+
+    ports:
+      - "5173:5173"
+
+    depends_on:
+      - savoira-trainer-api
+
+    networks:
+      - savoira_net  
+volumes:
+  postgres_data:
+
+networks:
+  savoira_net:
+    driver: bridge
